@@ -15,10 +15,11 @@
 
 Zombie::Zombie(std::string name)
 {
+	_name = name;
 }
 
 void Zombie::announce()
 {
 	std::string message = " BraiiiiiiinnnzzzZ...";
-	std::cout << alive + ":"<< message << std::endl;
+	std::cout << _name + ":"<< message << std::endl;
 }

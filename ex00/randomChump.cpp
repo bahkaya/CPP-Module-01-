@@ -15,7 +15,7 @@
 
 void randomChump(std::string name)
 {
-	name = "Foo";
+	_name = name;
 
-	std::cout << name << " BraiiiiiiinnnzzzZ..." << std::endl;
+	std::cout << _name << " BraiiiiiiinnnzzzZ..." << std::endl;
 }

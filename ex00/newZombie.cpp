@@ -15,7 +15,7 @@
 Zombie* newZombie(std::string name)
 {
 
-	name = new std::string ("FOO");
+	_name = new name;
 
-	return (name);
+	return (_name);
 }
