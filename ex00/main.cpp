@@ -14,6 +14,6 @@
 
 int main()
 {
-	Zombie::Zombie(name);
+	Zombie::Zombie("FOO");
 
 }
