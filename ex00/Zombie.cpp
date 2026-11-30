@@ -17,6 +17,10 @@ Zombie::Zombie(std::string name)
 {
 	_name = name;
 }
+~Zombie(std::string name)
+{
+	delete name;
+}
 
 void Zombie::announce()
 {
