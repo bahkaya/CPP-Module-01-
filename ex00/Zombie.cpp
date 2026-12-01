@@ -19,6 +19,7 @@ Zombie::Zombie(std::string name)
 }
 Zombie::~Zombie()
 {
+	std::cout << _name << "is dead" << std::endl;
 }
 
 void Zombie::announce()
