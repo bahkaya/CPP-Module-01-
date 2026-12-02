@@ -15,6 +15,10 @@
 int main()
 {
 	
-	Zombie *z = newZombie(name);
+	Zombie *z = newZombie("FOO");
+	z->announce();
+
+	randomChump("FOO");
+	delete z;
 
 }
