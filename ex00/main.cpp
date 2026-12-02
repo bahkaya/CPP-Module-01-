@@ -14,6 +14,7 @@
 
 int main()
 {
-	Zombie.Zombie();
-	randomChump(name);
+	
+	Zombie *z = newZombie(name);
+
 }
