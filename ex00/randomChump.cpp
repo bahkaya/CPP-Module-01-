@@ -15,5 +15,6 @@
 
 void randomChump(std::string name)
 {
-	Zombie.Zombie(name);
+	Zombie z(name);
+	z.announce();
 }
