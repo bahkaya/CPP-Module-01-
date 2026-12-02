@@ -14,6 +14,6 @@
 
 int main()
 {
-	Zombie::Zombie("FOO");
-
+	Zombie.Zombie();
+	randomChump(name);
 }
