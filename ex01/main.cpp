@@ -10,3 +10,22 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Zombie.hpp"
+
+int main()
+{
+	int	N;
+	int i;
+
+	i = 0;
+	N = 10;
+
+	Zombie *z = zombieHorde(N, "Foo");
+
+	while (i < N)
+	{
+		z[i].announce();
+		i++;
+	}
+	delete[] z;
+}
