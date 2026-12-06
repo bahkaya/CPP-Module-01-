@@ -23,6 +23,11 @@ int main(int ac, char **av)
 		return (1);
 	}
 	std::string s1 = av[2];
+	if (s1.empty())
+	{
+		std::cerr << "s1 can't be empty" << std::endl;
+		return (1);
+	}
 	std::string s2 = av[3];
 	std::ifstream file(av[1]);
 	if(!file.is_open())
@@ -32,8 +37,29 @@ int main(int ac, char **av)
 	}
 	std::stringstream buffer;
 	std::string content;
-	
+	std::string result;
+	size_t found;
+	size_t i;
+
+	i = 0;
 	buffer << file.rdbuf();
 	content = buffer.str();
-	content.find(s1) =;
+	std::cout << "First File" << std::endl << "--------" << std::endl << content << "--------" << std::endl << std::endl;
+	while ((found = content.find(s1,i)) != std::string::npos)
+	{
+		result += content.substr(i, found - i);
+		result += s2;
+		i = found + s1.length();
+	}
+	result += content.substr(i);
+	std::string outName = std::string(av[1]) + ".replace";
+	std::ofstream out(outName.c_str());
+	if (!out.is_open())
+	{
+		std::cerr << "Can't create output file" << std::endl;
+		return (1);
+	}
+	out << result;
+	std::cout << "Replaced File" << std::endl << "--------" << std::endl << result << "--------" << std::endl  << std::endl;
+	return (0);
 }
