@@ -13,7 +13,6 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <sstream>
 
 int main(int ac, char **av)
 {
@@ -35,15 +34,20 @@ int main(int ac, char **av)
 		std::cerr << "Can't open file" << std::endl;
 		return(1);
 	}
-	std::stringstream buffer;
 	std::string content;
 	std::string result;
 	size_t found;
 	size_t i;
+	char c;
 
 	i = 0;
-	buffer << file.rdbuf();
-	content = buffer.str();
+	while (file.get(c))
+		content += c;
+	if (file.bad())
+	{
+		std::cerr << "Can't read file" << std::endl;
+		return (1);
+	}
 	std::cout << "First File" << std::endl << "--------" << std::endl << content << "--------" << std::endl << std::endl;
 	while ((found = content.find(s1,i)) != std::string::npos)
 	{
